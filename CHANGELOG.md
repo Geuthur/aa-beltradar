@@ -30,6 +30,8 @@ Section Order:
 
 <!-- Your changes go here -->
 
+- [FIX] Alliance Auth 6 pre-release: Bundle templates load CSS and JS with `{% static %}` and `{% sri_attrs %}` instead of `{% sri_static %}`, which django-sri 1.0 (required by Alliance Auth 6.0.0a2) no longer provides
+- [FIX] Tests against the Alliance Auth 6 pre-release: `testauth/settings/development/local.py` adds `allianceauth.services.modules.discord`, as `testauth/settings/local.py` does
 - [ADD] Optional extra `tests-allianceauth-development` (test packages plus the Alliance Auth 6 pre-release) with separate test settings under `testauth/settings/development/` for the new tox environment `allianceauth-development` and `make tox-tests-development`; a non-blocking CI job "AA Development" runs it on Python 3.13 and 3.14
 - [FIX] Tests against the Alliance Auth 6 pre-release no longer share the Redis cache with other processes. `testauth/settings/development/local.py` now also gives each test run its own random cache `KEY_PREFIX`, as `testauth/settings/local.py` does on master (#142).
 

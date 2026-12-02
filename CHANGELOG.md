@@ -32,6 +32,7 @@ Section Order:
 
 - [ADD] Optional extra `tests-allianceauth-development` (test packages plus the Alliance Auth 6 pre-release) with separate test settings under `testauth/settings/development/` for the new tox environment `allianceauth-development` and `make tox-tests-development`; a non-blocking CI job "AA Development" runs it on Python 3.13 and 3.14
 - [FIX] Tests against the Alliance Auth 6 pre-release no longer share the Redis cache with other processes. `testauth/settings/development/local.py` now also gives each test run its own random cache `KEY_PREFIX`, as `testauth/settings/local.py` does on master (#142).
+- [CHANGE] Tests: the Alliance Auth 6 pre-release in the optional extra `tests-allianceauth-development` is raised to `>=6.0.0a2`
 
 ## [2.2.0] - 2026-11-24
 

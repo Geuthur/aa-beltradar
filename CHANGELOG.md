@@ -30,6 +30,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Changed
+
+- CI: checks run only on pull requests and pushes to `master`, the PyPI build test only on pull requests
+
 ## [2.2.0] - 2026-11-24
 
 ### Added

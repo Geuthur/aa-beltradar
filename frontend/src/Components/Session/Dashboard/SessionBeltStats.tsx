@@ -1,9 +1,10 @@
 // Third Party
-import { formatEta, formatNumber } from "aa-geuthur-react";
+import { formatNumber } from "aa-geuthur-react";
 import { useTranslation } from 'react-i18next';
 
 // AA Belt Radar
 import type { SessionStats } from "@/Api/schema";
+import { formatEta } from "@/Utils/format";
 
 export function SessionBeltStats({ sessionData }: { sessionData?: SessionStats}) {
     const { t } = useTranslation();

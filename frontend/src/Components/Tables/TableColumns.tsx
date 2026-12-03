@@ -1,5 +1,5 @@
 // Third Party
-import { createBaseColumnHelper, formatDate, formatNumber, renderHtml } from "aa-geuthur-react";
+import { createBaseColumnHelper, formatDate, formatNumber } from "aa-geuthur-react";
 import type { BaseColumnDef } from "aa-geuthur-react";
 import type { TFunction } from "i18next";
 
@@ -7,6 +7,7 @@ import type { TFunction } from "i18next";
 import type { BeltTimer, Session, OreSchema } from "@/Api/schema";
 import { EntityTableActions } from "@/Components/Icons/Icons";
 import { PublicBadge } from "@/Components/Icons/PublicBadge";
+import { renderHtml } from "@/Utils/format";
 
 export function getSessionColumns(
     t: TFunction,

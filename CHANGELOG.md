@@ -38,6 +38,7 @@ Section Order:
 - CI: Python tests run on 3.12 to 3.14 (3.10 and 3.11 dropped) and also against MySQL 9.7
 - Requires Python 3.12 or newer
 - pre-commit targets Python 3.12 (pyupgrade, black, blacken-docs, pylint), `tox.ini` no longer lists Python 3.11
+- API: the unreachable `basic_access` checks in `api/helpers/actions.py` are removed, `basic_access_required` already guards every endpoint
 
 ## [2.2.0] - 2026-11-24
 

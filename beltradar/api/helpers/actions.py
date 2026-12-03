@@ -13,7 +13,6 @@ from beltradar.api.helpers.core import (
     get_manage_session_or_none,
     get_session_or_none,
 )
-from beltradar.models import General
 
 if TYPE_CHECKING:
     # AA Belt Radar
@@ -36,9 +35,6 @@ def session_manage_actions(
     Returns:
         ActionSchema | None: The actions for the session, or None if the user may not manage it.
     """
-    if not General.objects.has_basic_access(request.user):
-        return None
-
     perms, session = get_manage_session_or_none(
         request=request, public_id=session.public_id
     )
@@ -81,9 +77,6 @@ def session_belt_timer_actions(
     Returns:
         ActionSchema | None: The belt timer actions, or None if none are applicable.
     """
-    if not General.objects.has_basic_access(request.user):
-        return None
-
     perms, session = get_manage_session_or_none(request=request, public_id=public_id)
     if not perms:
         return None
@@ -134,9 +127,6 @@ def belt_timer_manage_actions(
     Returns:
         ActionSchema | None: The actions for the belt timer, or None if the user may not manage it.
     """
-    if not General.objects.has_basic_access(request.user):
-        return None
-
     perms = get_manage_belt_timer_or_none(request=request, timer_pk=timer.pk)[0]
     if not perms:
         return None
@@ -170,9 +160,6 @@ def get_snapshot_add_action(
     Returns:
         schema.ModalSchema | None: The action, or None if the user may not access the session.
     """
-    if not General.objects.has_basic_access(request.user):
-        return None
-
     perms = get_session_or_none(request=request, public_id=public_id)[0]
     if not perms:
         return None
@@ -198,9 +185,6 @@ def get_snapshot_delete_action(
     Returns:
         schema.ModalSchema | None: The action, or None if the user may not manage the session.
     """
-    if not General.objects.has_basic_access(request.user):
-        return None
-
     perms, session = get_manage_session_or_none(request=request, public_id=public_id)
     if not perms:
         return None

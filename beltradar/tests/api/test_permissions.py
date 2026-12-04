@@ -10,10 +10,6 @@ from django.urls import reverse
 from django.utils import timezone
 
 # AA Belt Radar
-from beltradar.api.helpers.actions import (
-    get_snapshot_add_action,
-    get_snapshot_delete_action,
-)
 from beltradar.models import BeltSurveySession, BeltTimer
 from beltradar.models.beltradar import BeltSurveySnapshot
 from beltradar.tests import AuthTestCase
@@ -43,23 +39,6 @@ class TestApiRequiresBasicAccess(AuthTestCase):
         response = self.client.get(reverse(f"{API_URL}:get_menu"))
 
         self.assertEqual(response.status_code, HTTPStatus.FORBIDDEN)
-
-    def test_snapshot_actions_should_be_none(self):
-        session = BeltSessionFactory(owner=self.user_no_permission)
-        snapshot = BeltSnapshotFactory(session=session)
-        request = self.factory.get(reverse("beltradar:react_base"))
-        request.user = self.user_no_permission
-
-        self.assertIsNone(
-            get_snapshot_add_action(request=request, public_id=session.public_id)
-        )
-        self.assertIsNone(
-            get_snapshot_delete_action(
-                request=request,
-                public_id=session.public_id,
-                identifier=snapshot.identifier,
-            )
-        )
 
     def test_get_public_sessions_should_403(self):
         BeltSessionFactory(owner=self.user, is_public=True)

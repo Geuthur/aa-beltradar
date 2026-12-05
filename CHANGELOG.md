@@ -39,6 +39,7 @@ Section Order:
 - Requires Python 3.12 or newer
 - pre-commit targets Python 3.12 (pyupgrade, black, blacken-docs, pylint), `tox.ini` no longer lists Python 3.11
 - API: the unreachable `basic_access` checks in `api/helpers/actions.py` are removed, `basic_access_required` already guards every endpoint
+- Tests: new tox environment `allianceauth-development` (`make tox-tests-development`) and non-blocking CI job "AA Development" test against Alliance Auth 6 / Django 6
 
 ## [2.2.0] - 2026-11-24
 

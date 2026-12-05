@@ -41,6 +41,10 @@ Section Order:
 - API: the unreachable `basic_access` checks in `api/helpers/actions.py` are removed, `basic_access_required` already guards every endpoint
 - Tests: new tox environment `allianceauth-development` (`make tox-tests-development`) and non-blocking CI job "AA Development" test against Alliance Auth 6 / Django 6
 
+### Removed
+
+- Unused legacy bundles: `aa-beltradar.js`, `aa-beltradar.css` and the templates in `templates/beltradar/bundles/`. React pages did not need them, and their `{% sri_static %}` fails under Alliance Auth 6 (django-sri 1.0). The shake animation of the error icon is now inline in `react_base.html`.
+
 ## [2.2.0] - 2026-11-24
 
 ### Added

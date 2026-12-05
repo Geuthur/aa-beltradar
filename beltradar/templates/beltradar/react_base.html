@@ -34,7 +34,19 @@
 {% endblock content %}
 
 {% block extra_css %}
-{% include 'beltradar/bundles/aa-beltradar-css.html' %}
+<style>
+    @keyframes br-shake {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-6px); }
+        40% { transform: translateX(6px); }
+        60% { transform: translateX(-4px); }
+        80% { transform: translateX(4px); }
+    }
+
+    .br-shake {
+        animation: br-shake 320ms ease-in-out 1;
+    }
+</style>
 {% endblock extra_css %}
 {% block extra_javascript %}
 <script type="module">

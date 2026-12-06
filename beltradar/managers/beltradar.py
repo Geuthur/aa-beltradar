@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from eve_sde.models import ItemType
 
 # Django
+from django.apps import apps
 from django.db import models
 from django.utils import timezone
 
@@ -348,11 +349,26 @@ class BeltSurveySnapshotManager(models.Manager["BeltSurveySnapshotContext"]):
     def aggregate_entries_by_ore(
         self, entries: models.QuerySet["BeltSurveyEntryContext"]
     ) -> dict[str, dict[str, object]]:
-        """Aggregate survey entries by ore name, summing units and volume left."""
+        """Aggregate survey entries by ore name, summing units and volume left.
+
+        Prices are always the current market prices, not the ones at snapshot time.
+        """
+        eve_market_price = apps.get_model("beltradar", "EveMarketPrice")
+        entries = list(entries.select_related("eve_type"))
+        prices = eve_market_price.objects.current_prices(
+            [entry.eve_type for entry in entries if entry.eve_type]
+        )
+        rate_per_s = self.current_rate_per_s()
+
         aggregated: dict[str, dict[str, object]] = {}
-        for entry in entries.select_related("eve_type"):
+        for entry in entries:
             ore_name = entry.eve_type.name if entry.eve_type else "Unknown"
             if ore_name not in aggregated:
+                price, price_compressed = (
+                    prices.get(entry.eve_type.id, (0, 0)) if entry.eve_type else (0, 0)
+                )
+                price_per_m3 = entry.price_per_m3(price)
+                price_cmp_per_m3 = entry.price_per_m3(price_compressed)
                 aggregated[ore_name] = {
                     "portrait": (
                         get_icon_render_url(type_id=entry.eve_type.id, as_html=True)
@@ -361,10 +377,10 @@ class BeltSurveySnapshotManager(models.Manager["BeltSurveySnapshotContext"]):
                     ),
                     "units": 0,
                     "volume_left": 0.0,
-                    "price_per_m3": entry.price_per_m3,
-                    "price_cmp_per_m3": entry.price_cmp_per_m3,
-                    "income_per_h": entry.income_per_h,
-                    "income_cmp_per_h": entry.income_cmp_per_h,
+                    "price_per_m3": price_per_m3,
+                    "price_cmp_per_m3": price_cmp_per_m3,
+                    "income_per_h": int(price_per_m3 * rate_per_s),
+                    "income_cmp_per_h": int(price_cmp_per_m3 * rate_per_s),
                 }
             aggregated[ore_name]["units"] += entry.units
             try:
@@ -382,6 +398,39 @@ class EveTypePriceQuerySet(models.QuerySet["EveTypePriceContext"]):
 class EveMarketPriceManager(models.Manager["EveTypePriceContext"]):
     def get_queryset(self) -> EveTypePriceQuerySet:
         return EveTypePriceQuerySet(self.model, using=self._db)
+
+    def current_prices(
+        self, eve_types: list[ItemType]
+    ) -> dict[int, tuple[float, float]]:
+        """Return the current average price of each type and of its compressed type.
+
+        Since the compression rework one unit of ore compresses to exactly one
+        compressed unit, so both prices are per unit of the raw type.
+        Missing prices or compressed types count as 0.
+
+        Returns:
+            dict: type ID -> (price, compressed price)
+        """
+        type_ids_by_name = {eve_type.name: eve_type.id for eve_type in eve_types}
+        compressed_ids = dict(
+            ItemType.objects.filter(
+                name__in=[f"Compressed {name}" for name in type_ids_by_name]
+            ).values_list("name", "id")
+        )
+        all_type_ids = set(type_ids_by_name.values()) | set(compressed_ids.values())
+        price_by_type_id = {
+            type_id: float(price or 0)
+            for type_id, price in self.filter(eve_type_id__in=all_type_ids).values_list(
+                "eve_type_id", "average_price"
+            )
+        }
+        return {
+            type_id: (
+                price_by_type_id.get(type_id, 0),
+                price_by_type_id.get(compressed_ids.get(f"Compressed {name}"), 0),
+            )
+            for name, type_id in type_ids_by_name.items()
+        }
 
     def update_from_esi(self) -> int:
         """Update or create EveMarketPrice from ESI data."""

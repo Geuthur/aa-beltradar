@@ -30,7 +30,6 @@ from beltradar.models.beltradar import (
     BeltSurveyEntry,
     BeltSurveySession,
     BeltSurveySnapshot,
-    EveMarketPrice,
     generate_unique_public_id,
 )
 
@@ -264,37 +263,12 @@ class BeltRadarApiEndpoints:
                 return HTTPStatus.BAD_REQUEST, {"error": msg}
 
             missing_types = []
-            names = [item.name for item in snapshot_data.ore_list]
-            unique_names = sorted(set(names))
-            unique_name_set = set(unique_names)
+            unique_names = {item.name for item in snapshot_data.ore_list}
 
             # Fetch all relevant ItemType records in a single query to minimize database hits
-            compressed_names = [f"Compressed {name}" for name in unique_names]
-            type_rows = ItemType.objects.filter(
-                name__in=(unique_names + compressed_names)
-            ).values("id", "name")
-
-            eve_type_ids = {}
-            compressed_type_ids = {}
-            for row in type_rows:
-                item_name = row["name"]
-                item_id = row["id"]
-                if item_name in unique_name_set:
-                    eve_type_ids[item_name] = item_id
-                elif item_name.startswith("Compressed "):
-                    base_name = item_name[11:]
-                    if base_name in unique_name_set:
-                        compressed_type_ids[base_name] = item_id
-
-            all_type_ids = list(
-                set(eve_type_ids.values()) | set(compressed_type_ids.values())
+            eve_type_ids = dict(
+                ItemType.objects.filter(name__in=unique_names).values_list("name", "id")
             )
-            price_by_type_id = {
-                row["eve_type_id"]: (row["average_price"] or 0)
-                for row in EveMarketPrice.objects.filter(
-                    eve_type_id__in=all_type_ids
-                ).values("eve_type_id", "average_price")
-            }
 
             # Create a set of existing type names for quick lookup
             existing_type_names = set(eve_type_ids.keys())
@@ -306,22 +280,11 @@ class BeltRadarApiEndpoints:
 
                 eve_type_id = eve_type_ids[item.name]
 
-                # Get price from EveMarketPrice if available, otherwise default to 0
-                price = price_by_type_id.get(eve_type_id, 0)
-                compressed_type_id = compressed_type_ids.get(item.name)
-                compressed_price = (
-                    price_by_type_id.get(compressed_type_id, 0)
-                    if compressed_type_id
-                    else 0
-                )
-
                 snapshot_asteroids.append(
                     {
                         "eve_type_id": eve_type_id,
                         "units": item.units,
                         "volume_left": item.volume_m3,
-                        "price": price,
-                        "price_compressed": compressed_price,
                         "note": (
                             f"Added via batch import. Missing types: {', '.join(missing_types)}"
                             if missing_types

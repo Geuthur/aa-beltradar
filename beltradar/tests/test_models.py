@@ -453,7 +453,7 @@ class TestBeltSurveySessionModel(AuthTestCase):
 
     def test_price_per_m3(self):
         """
-        Test should return price per m3 for belt timer.
+        Test should return the value of one m3 at the given unit price.
         """
         # given
         item_type = ItemTypeFactory(
@@ -465,37 +465,34 @@ class TestBeltSurveySessionModel(AuthTestCase):
         belt_survey = BeltSurveyEntryFactory(
             snapshot=snapshot,
             eve_type=item_type,
-            price_compressed=1000.0,
-            price=5000.0,
+            volume_left=1000,
         )
         # when/then
-        expected_price_per_m3 = belt_survey.price / item_type.volume
-        self.assertEqual(belt_survey.price_per_m3, expected_price_per_m3)
+        self.assertEqual(belt_survey.price_per_m3(5000.0), 500)
 
-    def test_price_cmp_per_m3(self):
+    def test_price_per_m3_compressed_price_uses_raw_volume(self):
         """
-        Test should return price per m3 for belt timer with cmp ore type.
+        Test should value the compressed price per m3 of raw ore without a factor of 100,
+        because one unit of ore compresses to exactly one compressed unit.
         """
         # given
         item_type = ItemTypeFactory(
             id=2,
             name="Test CMP Ore",
-            volume=5.0,
+            volume=0.1,
         )
         snapshot = BeltSnapshotFactory(session=self.session)
         belt_survey = BeltSurveyEntryFactory(
             snapshot=snapshot,
             eve_type=item_type,
-            price_compressed=1000.0,
-            price=5000.0,
+            volume_left=500,
         )
         # when/then
-        expected_price_per_m3 = belt_survey.price_compressed / (item_type.volume / 100)
-        self.assertEqual(belt_survey.price_cmp_per_m3, expected_price_per_m3)
+        self.assertEqual(belt_survey.price_per_m3(11.0), 110)
 
-    def test_income_per_h(self):
+    def test_price_per_m3_without_price_or_volume(self):
         """
-        Test should return income per hour for belt timer.
+        Test should return 0 without unit price or volume left.
         """
         # given
         item_type = ItemTypeFactory(
@@ -507,39 +504,13 @@ class TestBeltSurveySessionModel(AuthTestCase):
         belt_survey = BeltSurveyEntryFactory(
             snapshot=snapshot,
             eve_type=item_type,
-            price_compressed=2000.0,
-            price=10000.0,
-            volume_left=1000,
+            volume_left=0,
         )
         # when/then
-        expected_income_per_h = (
-            belt_survey.price / item_type.volume
-        ) * self.session.br_snapshots.rate_per_s()
-        self.assertEqual(belt_survey.income_per_h, expected_income_per_h)
-
-    def test_income_cmp_per_h(self):
-        """
-        Test should return income per hour for belt timer with cmp ore type.
-        """
-        # given
-        item_type = ItemTypeFactory(
-            id=4,
-            name="Test CMP Ore 4",
-            volume=10.0,
-        )
-        snapshot = BeltSnapshotFactory(session=self.session)
-        belt_survey = BeltSurveyEntryFactory(
-            snapshot=snapshot,
-            eve_type=item_type,
-            price_compressed=2000.0,
-            price=10000.0,
-            volume_left=500,
-        )
-        # when/then
-        expected_income_cmp_per_h = (
-            belt_survey.price_compressed / (item_type.volume / 100)
-        ) * self.session.br_snapshots.rate_per_s()
-        self.assertEqual(belt_survey.income_cmp_per_h, expected_income_cmp_per_h)
+        self.assertEqual(belt_survey.price_per_m3(1000.0), 0)
+        belt_survey.volume_left = 100
+        self.assertEqual(belt_survey.price_per_m3(None), 0)
+        self.assertEqual(belt_survey.price_per_m3(0), 0)
 
     def test_create_belt_timer(self):
         """

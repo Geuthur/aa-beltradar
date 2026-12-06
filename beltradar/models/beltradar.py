@@ -221,65 +221,20 @@ class BeltSurveyEntry(models.Model):
         # TODO: Create Respawn Timer for Session if 80% of the belt is mined and no timer exists
         super().save(*args, **kwargs)
 
-    @property
-    def income_per_h(self):
+    def price_per_m3(self, unit_price: float | None) -> int:
         """
-        Calculate the estimated income in ISK per hour based on the current volume left and price.
+        Calculate the value of one m3 of this ore at the given unit price.
 
-        This calculation is based on the current price and the mining rate in m3/s.
-        Formula: income per hour = price per m3 * mining rate in m3/s
+        Formula: price per m3 = unit price / volume of one unit in m3
+        Works for the compressed price too: one unit of ore compresses to exactly
+        one compressed unit, only the volume shrinks.
 
         Returns:
-            float: The estimated income in ISK per hour based on the price.
+            int: The price per m3, 0 if price, volume left or unit volume is missing.
         """
-        return int(
-            self.price_per_m3 * self.snapshot.session.br_snapshots.current_rate_per_s()
-        )
-
-    @property
-    def income_cmp_per_h(self):
-        """
-        Calculate the estimated income in ISK per hour based on the current volume left and compressed price.
-
-        This calculation is based on the compressed price, which is typically for 100 units of the item, and the mining rate in m3/s.
-        Formula: income per hour = compressed price per m3 * mining rate in m3/s
-
-        Returns:
-            float: The estimated income in ISK per hour based on the compressed price.
-        """
-        return int(
-            self.price_cmp_per_m3
-            * self.snapshot.session.br_snapshots.current_rate_per_s()
-        )
-
-    @property
-    def price_per_m3(self):
-        """
-        Calculate the price per m3 based on the current price and volume left.
-
-        Formula: price per m3 = price / volume of one unit in m3
-
-        Returns:
-            float: The price per m3 based on the current price.
-        """
-        if not self.price or not self.volume_left:
+        if not unit_price or not self.volume_left or not self.eve_type.volume:
             return 0
-        return int(self.price / self.eve_type.volume)
-
-    @property
-    def price_cmp_per_m3(self):
-        """
-        Calculate the compressed price per m3 based on the current compressed price and volume left.
-
-        Formula: compressed price per m3 = price_compressed / (volume of one unit in m3 / 100)
-        The division by 100 is because the compressed price is typically for 100 units of the item.
-
-        Returns:
-            float: The compressed price per m3 based on the current compressed price.
-        """
-        if not self.price_compressed or not self.volume_left:
-            return 0
-        return int(self.price_compressed / (self.eve_type.volume / 100))
+        return int(unit_price / self.eve_type.volume)
 
 
 class BeltTimer(models.Model):

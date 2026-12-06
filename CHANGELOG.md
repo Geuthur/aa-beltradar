@@ -33,7 +33,7 @@ Section Order:
 ### Fixed
 
 - Compressed price per m³ was 100 times too high; one unit of ore compresses to one compressed unit
-- Snapshots show current market prices instead of the prices at snapshot time
+- Snapshots show current market prices instead of the prices at snapshot time; the stored prices are removed
 - Security (dev only): `i18next-scanner` uses the app's i18next through `overrides` instead of its bundled i18next 23 (GHSA-6jcc-5g8w-32mx); new plural keys get `_one`/`_other` instead of `_plural`; minimatch 11.0.10 (GHSA-3924-r96c-gp9w)
 
 ### Changed

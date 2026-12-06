@@ -399,8 +399,6 @@ class TestAggregateEntriesByOre(AuthTestCase):
             eve_type=ore,
             units=1000,
             volume_left=100.0,
-            price=1.0,
-            price_compressed=1.0,
         )
         EveMarketPrice.objects.create(
             eve_type=ore, average_price=Decimal("10.00"), updated_at=timezone.now()

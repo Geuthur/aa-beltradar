@@ -14,10 +14,17 @@ from django.utils import timezone
 from allianceauth.eveonline.models import EveCharacter
 
 # AA Belt Radar
-from beltradar.models import BeltSurveySession, BeltTimer, EveMarketPrice
+from beltradar.models import (
+    BeltSurveyEntry,
+    BeltSurveySession,
+    BeltTimer,
+    EveMarketPrice,
+)
 from beltradar.tests import AuthTestCase
 from beltradar.tests.testdata.beltradar import (
     BeltSessionFactory,
+    BeltSnapshotFactory,
+    BeltSurveyEntryFactory,
     BeltTimerFactory,
     UserMainFactory,
 )
@@ -338,3 +345,74 @@ class TestEveMarketPriceManagerUpdateFromEsi(AuthTestCase):
         self.assertFalse(
             EveMarketPrice.objects.filter(eve_type_id=unknown_type_id).exists()
         )
+
+
+class TestEveMarketPriceManagerCurrentPrices(AuthTestCase):
+    """Test EveMarketPrice.objects.current_prices."""
+
+    @staticmethod
+    def _price(eve_type, average_price):
+        EveMarketPrice.objects.create(
+            eve_type=eve_type,
+            average_price=Decimal(average_price),
+            updated_at=timezone.now(),
+        )
+
+    def test_should_return_price_and_compressed_price(self):
+        # given
+        ore = ItemTypeFactory(name="Veldspar", volume=0.1)
+        compressed = ItemTypeFactory(name="Compressed Veldspar", volume=0.001)
+        self._price(ore, "9.93")
+        self._price(compressed, "11.18")
+        # when
+        result = EveMarketPrice.objects.current_prices([ore])
+        # then
+        self.assertEqual(result, {ore.id: (9.93, 11.18)})
+
+    def test_should_return_zero_for_missing_prices(self):
+        # given
+        ore = ItemTypeFactory(name="Kernite", volume=1.2)
+        ItemTypeFactory(name="Compressed Kernite", volume=0.012)
+        ice = ItemTypeFactory(name="Clear Icicle", volume=1000.0)
+        self._price(ice, "201690.97")
+        # when
+        result = EveMarketPrice.objects.current_prices([ore, ice])
+        # then
+        self.assertEqual(result, {ore.id: (0, 0), ice.id: (201690.97, 0)})
+
+
+class TestAggregateEntriesByOre(AuthTestCase):
+    """Test BeltSurveySnapshot.objects.aggregate_entries_by_ore."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.session = BeltSessionFactory(owner=cls.user)
+
+    def test_should_use_current_prices(self):
+        # given
+        ore = ItemTypeFactory(name="Veldspar", volume=0.1)
+        compressed = ItemTypeFactory(name="Compressed Veldspar", volume=0.001)
+        snapshot = BeltSnapshotFactory(session=self.session)
+        BeltSurveyEntryFactory(
+            snapshot=snapshot,
+            eve_type=ore,
+            units=1000,
+            volume_left=100.0,
+        )
+        EveMarketPrice.objects.create(
+            eve_type=ore, average_price=Decimal("10.00"), updated_at=timezone.now()
+        )
+        EveMarketPrice.objects.create(
+            eve_type=compressed,
+            average_price=Decimal("12.00"),
+            updated_at=timezone.now(),
+        )
+        # when
+        result = self.session.br_snapshots.aggregate_entries_by_ore(
+            entries=BeltSurveyEntry.objects.filter(snapshot=snapshot)
+        )
+        # then
+        self.assertEqual(result["Veldspar"]["units"], 1000)
+        self.assertEqual(result["Veldspar"]["price_per_m3"], 100)
+        self.assertEqual(result["Veldspar"]["price_cmp_per_m3"], 120)

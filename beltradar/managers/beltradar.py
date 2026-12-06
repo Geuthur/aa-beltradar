@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING
 from eve_sde.models import ItemType
 
 # Django
-from django.apps import apps
 from django.db import models
 from django.utils import timezone
 
@@ -351,24 +350,17 @@ class BeltSurveySnapshotManager(models.Manager["BeltSurveySnapshotContext"]):
     ) -> dict[str, dict[str, object]]:
         """Aggregate survey entries by ore name, summing units and volume left.
 
-        Prices are always the current market prices, not the ones at snapshot time.
+        Prices are the market prices stored when the snapshot was created.
         """
-        eve_market_price = apps.get_model("beltradar", "EveMarketPrice")
         entries = list(entries.select_related("eve_type"))
-        prices = eve_market_price.objects.current_prices(
-            [entry.eve_type for entry in entries if entry.eve_type]
-        )
         rate_per_s = self.current_rate_per_s()
 
         aggregated: dict[str, dict[str, object]] = {}
         for entry in entries:
             ore_name = entry.eve_type.name if entry.eve_type else "Unknown"
             if ore_name not in aggregated:
-                price, price_compressed = (
-                    prices.get(entry.eve_type.id, (0, 0)) if entry.eve_type else (0, 0)
-                )
-                price_per_m3 = entry.price_per_m3(price)
-                price_cmp_per_m3 = entry.price_per_m3(price_compressed)
+                price_per_m3 = entry.price_per_m3(entry.price)
+                price_cmp_per_m3 = entry.price_per_m3(entry.price_compressed)
                 aggregated[ore_name] = {
                     "portrait": (
                         get_icon_render_url(type_id=entry.eve_type.id, as_html=True)

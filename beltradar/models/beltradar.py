@@ -206,6 +206,8 @@ class BeltSurveyEntry(models.Model):
     units = models.IntegerField(null=True, blank=True)
     volume_left = models.FloatField(null=True, blank=True)
     note = models.TextField(null=True, blank=True)
+    price_compressed = models.FloatField(null=True, blank=True)
+    price = models.FloatField(null=True, blank=True)
 
     def __str__(self):
         return f"{self.snapshot} - {self.eve_type.name} - {self.volume_left} m3 left"

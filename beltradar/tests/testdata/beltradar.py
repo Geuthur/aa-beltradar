@@ -100,6 +100,8 @@ class BeltSurveyEntryFactory(
     units = factory.Faker("random_int", min=1, max=1000)
     volume_left = factory.Faker("random_int", min=1, max=10000)
     note = None
+    price_compressed = None
+    price = None
 
     @factory.post_generation
     def add_to_snapshot(obj, create, _, **kwargs):

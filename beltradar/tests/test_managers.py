@@ -389,7 +389,7 @@ class TestAggregateEntriesByOre(AuthTestCase):
         super().setUpClass()
         cls.session = BeltSessionFactory(owner=cls.user)
 
-    def test_should_use_current_prices(self):
+    def test_should_use_prices_at_snapshot_time(self):
         # given
         ore = ItemTypeFactory(name="Veldspar", volume=0.1)
         compressed = ItemTypeFactory(name="Compressed Veldspar", volume=0.001)
@@ -399,13 +399,16 @@ class TestAggregateEntriesByOre(AuthTestCase):
             eve_type=ore,
             units=1000,
             volume_left=100.0,
+            price=10.0,
+            price_compressed=12.0,
         )
+        # market prices changed after the snapshot
         EveMarketPrice.objects.create(
-            eve_type=ore, average_price=Decimal("10.00"), updated_at=timezone.now()
+            eve_type=ore, average_price=Decimal("50.00"), updated_at=timezone.now()
         )
         EveMarketPrice.objects.create(
             eve_type=compressed,
-            average_price=Decimal("12.00"),
+            average_price=Decimal("60.00"),
             updated_at=timezone.now(),
         )
         # when

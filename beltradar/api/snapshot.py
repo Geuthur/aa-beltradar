@@ -30,6 +30,7 @@ from beltradar.models.beltradar import (
     BeltSurveyEntry,
     BeltSurveySession,
     BeltSurveySnapshot,
+    EveMarketPrice,
     generate_unique_public_id,
 )
 
@@ -266,9 +267,10 @@ class BeltRadarApiEndpoints:
             unique_names = {item.name for item in snapshot_data.ore_list}
 
             # Fetch all relevant ItemType records in a single query to minimize database hits
-            eve_type_ids = dict(
-                ItemType.objects.filter(name__in=unique_names).values_list("name", "id")
-            )
+            eve_types = list(ItemType.objects.filter(name__in=unique_names))
+            eve_type_ids = {eve_type.name: eve_type.id for eve_type in eve_types}
+            # Store the market prices at snapshot time
+            prices = EveMarketPrice.objects.current_prices(eve_types)
 
             # Create a set of existing type names for quick lookup
             existing_type_names = set(eve_type_ids.keys())
@@ -279,12 +281,15 @@ class BeltRadarApiEndpoints:
                     continue  # skip items with missing types
 
                 eve_type_id = eve_type_ids[item.name]
+                price, price_compressed = prices[eve_type_id]
 
                 snapshot_asteroids.append(
                     {
                         "eve_type_id": eve_type_id,
                         "units": item.units,
                         "volume_left": item.volume_m3,
+                        "price": price,
+                        "price_compressed": price_compressed,
                         "note": (
                             f"Added via batch import. Missing types: {', '.join(missing_types)}"
                             if missing_types

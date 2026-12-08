@@ -1,112 +1,123 @@
-![Release](https://img.shields.io/pypi/v/aa-beltradar?label=release)
-![Licence](https://img.shields.io/github/license/geuthur/aa-beltradar)
-![Python](https://img.shields.io/pypi/pyversions/aa-beltradar)
-![Django](https://img.shields.io/pypi/frameworkversions/django/aa-beltradar.svg?label=django)
-[![pre-commit.ci status](https://results.pre-commit.ci/badge/github/Geuthur/aa-beltradar/master.svg)](https://results.pre-commit.ci/latest/github/Geuthur/aa-beltradar/master)[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+<div align="center">
+
+# ⛏️ AA Belt Radar
+
+**Belt survey analyser for [Alliance Auth](https://gitlab.com/allianceauth/allianceauth).**
+Paste your Mining Survey scans and see how fast you mine your belt, how much is left and when it will be empty.
+
+[![Release](https://img.shields.io/pypi/v/aa-beltradar?label=release)](https://pypi.org/project/aa-beltradar/)
+[![Python](https://img.shields.io/pypi/pyversions/aa-beltradar)](https://pypi.org/project/aa-beltradar/)
+[![Django](https://img.shields.io/pypi/frameworkversions/django/aa-beltradar.svg?label=django)](https://pypi.org/project/aa-beltradar/)
+[![License](https://img.shields.io/github/license/geuthur/aa-beltradar)](LICENSE)
+<br>
 [![Checks](https://github.com/Geuthur/aa-beltradar/actions/workflows/autotester.yml/badge.svg)](https://github.com/Geuthur/aa-beltradar/actions/workflows/autotester.yml)
 [![codecov](https://codecov.io/gh/Geuthur/aa-beltradar/graph/badge.svg?token=cwR63HffuI)](https://codecov.io/gh/Geuthur/aa-beltradar)
+[![pre-commit.ci status](https://results.pre-commit.ci/badge/github/Geuthur/aa-beltradar/master.svg)](https://results.pre-commit.ci/latest/github/Geuthur/aa-beltradar/master)
 [![Translation status](https://weblate.geuthur.de/widget/allianceauth/aa-beltradar/svg-badge.svg)](https://weblate.geuthur.de/engage/allianceauth/)
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W7W810Q5J4)
+[Features](#-features) · [Screenshots](#-screenshots) · [Installation](#-installation) · [Permissions](#-permissions) · [Settings](#%EF%B8%8F-settings) · [Updating](#-updating) · [Translations](#-translations)
 
-# AA Belt Radar module for AllianceAuth.<a name="aa-belt-radar-module-for-allianceauth"></a>
+![Belt Radar Session](https://raw.githubusercontent.com/Geuthur/aa-beltradar/master/docs/images/aa-beltradar-view-session.png)
 
-A Belt Survey Analyser to track how fast you mine your belt.
+</div>
 
 ______________________________________________________________________
 
-<!-- mdformat-toc start --slug=github --maxlevel=6 --minlevel=2 -->
+## ✨ Features
 
-- [Features](#features)
-- [Highlights](#highlights)
-- [Installation](#installation)
-  - [Step 1 - Install the Package](#step-1---install-the-package)
-  - [Step 2 - Configure Alliance Auth](#step-2---configure-alliance-auth)
-  - [Step 3 - Add the Scheduled Tasks](#step-3---add-the-scheduled-tasks)
-  - [Step 3.1 - (Optional) Add own Logger File](#step-31---optional-add-own-logger-file)
-  - [Step 4 - Migrate & Preload EVE SDE Data](#step-4---migrate--preload-eve-sde-data)
-  - [Step 4.1 - Migrate App and collect static](#step-41---migrate-app-and-collect-static)
-  - [Step 5 - Setting up Permissions](#step-5---setting-up-permissions)
-  - [Step 6 - (Optional) Setting up Compatibilies](#step-6---optional-setting-up-compatibilies)
-- [Translations](#translations)
-- [Contributing](#contributing)
+|     | Area                 | What you get                                                                                                                                                     |
+| :-: | :------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 📋  | **Survey sessions**  | Paste the "Mining Survey" text to add a snapshot to a session. Sessions are private or public; everyone who can see a session can add snapshots                  |
+| 📈  | **Mining analytics** | Mining speed in m³/s, remaining volume, progress, finish ETA and the expected belt type and size, per session and per snapshot                                   |
+| 💰  | **Ore value**        | Value of the remaining ore per m³ and income per hour, for raw and compressed ore, based on the average market prices from ESI                                   |
+| 📊  | **Charts**           | "Mined %" per ore, plus volume left (m³) as columns and mining speed (m³/s) as a line over time                                                                  |
+| ⏱️  | **Belt timers**      | Respawn timers for asteroid, array, mercoxit and ice belts. Created by hand, or automatically once 10% of the first snapshot's volume is left                    |
+| 🔔  | **Notifications**    | Alliance Auth notification (plus Discord direct message if a Discord bot is installed) when your timer has respawned, optional Discord webhook for public timers |
 
-<!-- mdformat-toc end -->
+**Everywhere**
 
-## Features<a name="features"></a>
+- 🔄 Session pages reload their data every 30 seconds
+- 🔕 Per-user setting to disable all notifications
+- 🌍 Translated into several languages via Weblate
 
-- **Interactive Live Sessions & Mining Analytics**
-  - Dynamic live session updates: new survey scans and mining data are automatically loaded and immediately visible
-  - Real-time mining speed tracking in m³/s
-  - Estimated completion time (ETA) for belt mining
-  - Remaining volume and belt size calculation
-  - Compressed ore price estimation
-- **Visual Analytics & Diagrams**
-  - **Ore Progression**: Visual chart tracking the progress and composition of mined ore
-  - **Mining Speed & Volume Chart**: XY line & column diagram displaying remaining volume (m³) alongside mining speed (m³/s) over time
-- **Belt Automation & Timers**
-  - Automatic belt type and size detection
-  - Automatic respawn timer creation when only 10% of the belt volume is left
-  - Public and private belt respawn timers
-- **Collaboration & Notifications**
-  - Optional session sharing with fleet members or corporation
-  - Configurable Discord webhook notifications for belt respawn timers
+## 📸 Screenshots
 
-## Highlights<a name="highlights"></a>
+<table>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/Geuthur/aa-beltradar/master/docs/images/aa-beltradar-index.png" alt="Belt Radar Dashboard" width="400"><br><b>Dashboard</b></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Geuthur/aa-beltradar/master/docs/images/aa-beltradar-my-sessions.png" alt="Belt Radar My Sessions" width="400"><br><b>My Sessions</b></td>
+  </tr>
+</table>
 
-![Image: Belt Radar Dashboard]
-![Image: Belt Radar My Sessions]
-![Image: Belt Radar View Session]
+## 📦 Installation
 
-## Installation<a name="installation"></a>
+> [!IMPORTANT]
+> **Requirements:** Alliance Auth **5.5** or newer, Python 3.12 to 3.14.
+> AA Belt Radar uses [django-eveonline-sde](https://pypi.org/project/django-eveonline-sde/) for EVE static data and [django-ninja](https://pypi.org/project/django-ninja/) for its API; both are installed automatically.
 
-> [!NOTE]
-> AA Belt Radar needs at least Alliance Auth v5
-> Please make sure to update your Alliance Auth before you install this APP
+### 1. Install the package
 
-### Step 1 - Install the Package<a name="step-1---install-the-package"></a>
-
-Make sure you're in your virtual environment (venv) of your Alliance Auth then install the pakage.
+Activate the virtual environment of your Alliance Auth, then:
 
 ```shell
 pip install aa-beltradar
 ```
 
-### Step 2 - Configure Alliance Auth<a name="step-2---configure-alliance-auth"></a>
-
-Configure your Alliance Auth settings (`local.py`) as follows:
+### 2. Add the apps to `local.py`
 
 ```python
-INSTALLED_APPS = [
-    # other apps
-    "eve_sde",  # only if it not already existing
+INSTALLED_APPS += [
+    "eve_sde",  # skip if already installed
     "beltradar",
-    # other apps?
 ]
 
-# This line is right below the `INSTALLED_APPS` list, if not already exist!
+# Required by eve_sde, skip if already present
 INSTALLED_APPS = ["modeltranslation"] + INSTALLED_APPS
 ```
 
-### Step 3 - Add the Scheduled Tasks<a name="step-3---add-the-scheduled-tasks"></a>
-
-To set up the Scheduled Tasks add following code to your `local.py`
+### 3. Add the scheduled tasks to `local.py`
 
 ```python
-CELERYBEAT_SCHEDULE["AA Belt Radar :: Update Belt Radar"] = {
-    "task": "beltradar.tasks.update_all_belt_radar",
-    "schedule": 600,
-}
-CELERYBEAT_SCHEDULE["AA Belt Radar :: Update Market Price"] = {
-    "task": "beltradar.tasks.update_market_prices",
-    "schedule": 86400,
-}
+if "beltradar" in INSTALLED_APPS:
+    CELERYBEAT_SCHEDULE["AA Belt Radar :: Update Belt Radar"] = {
+        "task": "beltradar.tasks.update_all_belt_radar",
+        "schedule": 600,  # every 10 minutes
+    }
+    CELERYBEAT_SCHEDULE["AA Belt Radar :: Update Market Price"] = {
+        "task": "beltradar.tasks.update_market_prices",
+        "schedule": 86400,  # daily
+    }
+
+# Skip if you already have it
+if "eve_sde" in INSTALLED_APPS:
+    CELERYBEAT_SCHEDULE["EVE SDE :: Check for SDE Updates"] = {
+        "task": "eve_sde.tasks.check_for_sde_updates",
+        "schedule": crontab(minute="0", hour="12"),  # daily 12:00 UTC
+    }
 ```
 
-### Step 3.1 - (Optional) Add own Logger File<a name="step-31---optional-add-own-logger-file"></a>
+### 4. Migrate, load the SDE and collect static files
 
-To set up the Logger add following code to your `local.py`
-Ensure that you have writing permission in logs folder.
+```shell
+python manage.py migrate eve_sde   # skip if already migrated
+python manage.py migrate beltradar
+python manage.py esde_load_sde   # once, skip if already loaded
+python manage.py aabeltradar_migrate_market_data   # once, loads the market prices from ESI
+python manage.py collectstatic --noinput
+```
+
+### 5. Restart Alliance Auth
+
+Restart your supervisor services (or containers) so the workers pick up the new tasks.
+
+### 6. Give permissions
+
+Give your members `beltradar.basic_access` (see [Permissions](#-permissions)).
+
+<details>
+<summary><b>Optional: own log file</b></summary>
+
+Make sure Alliance Auth can write to the `log` folder.
 
 ```python
 LOGGING["handlers"]["beltradar_file"] = {
@@ -123,61 +134,50 @@ LOGGING["loggers"]["extensions.beltradar"] = {
 }
 ```
 
-### Step 4 - Migrate & Preload EVE SDE Data<a name="step-4---migrate--preload-eve-sde-data"></a>
+</details>
 
-AA Skillfarm uses EVE SDE data to map IDs to names for EveTypes. You will need to preload some data from SDE once.
+## 🔐 Permissions
+
+> [!NOTE]
+> Without `basic_access` nobody can use the app or its API. `manage_access` and `admin_access` do not include it.
+
+| Permission      | Who should get it | Grants                                                                                      |
+| :-------------- | :---------------- | :------------------------------------------------------------------------------------------ |
+| `basic_access`  | All members       | Use the app, see their own and all public sessions and timers, manage their own             |
+| `manage_access` | Nobody needed     | Defined, but no page or endpoint currently checks it; it does not change what a user can do |
+| `admin_access`  | Admins            | See and manage all sessions and timers, including private ones of other users               |
+
+## ⚙️ Settings
+
+All settings are optional and go into `local.py`.
+
+| Setting                      | Default        | Description                                                                                              |
+| :--------------------------- | :------------- | :------------------------------------------------------------------------------------------------------- |
+| `BELT_RADAR_APP_NAME`        | `"Belt Radar"` | Name of the app in the menu                                                                              |
+| `BELT_RADAR_TASK_TIME_LIMIT` | `1200`         | Time in seconds after which a task times out                                                             |
+| `BELT_RADAR_BULK_BATCH_SIZE` | `500`          | Database rows per batch when storing market prices. Lower it (e.g. `250`) on `max_allowed_packet` errors |
+| `BELT_RADAR_WEBHOOK_URL`     | `None`         | Discord webhook URL for respawn notifications of public timers; needs `dhooks-lite` to be installed      |
+
+## 🔄 Updating
 
 ```shell
-python manage.py migrate eve_sde
-python manage.py esde_load_sde
-```
-
-### Step 4.1 - Migrate App and collect static<a name="step-41---migrate-app-and-collect-static"></a>
-
-Migrate the app and collect static.
-
-```shell
+pip install -U aa-beltradar
 python manage.py migrate beltradar
-python manage.py aabeltradar_migrate_market_data
 python manage.py collectstatic --noinput
 ```
 
-### Step 5 - Setting up Permissions<a name="step-5---setting-up-permissions"></a>
+Then restart Alliance Auth. Check the [CHANGELOG](CHANGELOG.md) for breaking changes first.
 
-With the Following IDs you can set up the permissions for the Belt Radar
-
-| ID              | Description                       |                                                            |
-| :-------------- | :-------------------------------- | :--------------------------------------------------------- |
-| `basic_access`  | Can access the Belt Radar module  | All Members with the Permission can access the Belt Radar. |
-| `manage_access` | Can Manage Belt Radar module      | Can manage Application                                     |
-| `admin_access`  | Has access to all Survey Sessions | Can see all Survey Sessions                                |
-
-### Step 6 - (Optional) Setting up Compatibilies<a name="step-6---optional-setting-up-compatibilies"></a>
-
-The Following Settings can be setting up in the `local.py`
-
-| Setting Name                 | Descriptioon                                      | Default        |
-| ---------------------------- | ------------------------------------------------- | -------------- |
-| `BELT_RADAR_APP_NAME`        | Set the name of the APP                           | `"Belt Radar"` |
-| `BELT_RADAR_TASK_TIME_LIMIT` | Defines the time (in seconds) a task will timeout | `1200`         |
-| `BELT_RADAR_WEBHOOK_URL`     | Defines URL for Webhook notification              | None           |
-
-## Translations<a name="translations"></a>
+## 🌍 Translations
 
 [![Translations](https://weblate.geuthur.de/widget/allianceauth/aa-beltradar/multi-auto.svg)](https://weblate.geuthur.de/engage/allianceauth/)
 
-Help us translate this app into your language or improve existing translations. Join our team!"
+Help translate AA Belt Radar into your language on [Weblate](https://weblate.geuthur.de/engage/allianceauth/).
 
-The texts of the app live in the namespace `translation` (`frontend/i18n/<lng>/translation.json`). The shared frontend components (tables, modals, menu, loaders) come from the npm package [aa-geuthur-react](https://github.com/Geuthur/aa-geuthur-react) and are translated once in its own Weblate component; the package bundles these translations and registers them with i18next itself, so the app neither copies nor loads them. Only `en` is maintained by the scanner (`make react-translations`). The other language files hold only real translations, exactly as Weblate writes them; a missing key falls back to English at runtime (`fallbackLng: "en"`).
+## 🤝 Contributing
 
-## Contributing<a name="contributing"></a>
+Bug reports and ideas are welcome in the [issues](https://github.com/Geuthur/aa-beltradar/issues). Before a pull request, please read the [contribution guidelines](CONTRIBUTING.md).
 
-You want to improve the project?
-Please ensure you read the [Contribution Guidelines]
+If you like the app, you can support it here:
 
-<!-- MD Links -->
-
-[contribution guidelines]: https://github.com/Geuthur/aa-beltradar/blob/master/CONTRIBUTING.md "Contribution Guidelines"
-[image: belt radar dashboard]: https://raw.githubusercontent.com/Geuthur/aa-beltradar/master/docs/images/aa-beltradar-index.png "AA Belt Radar Dashboard"
-[image: belt radar my sessions]: https://raw.githubusercontent.com/Geuthur/aa-beltradar/master/docs/images/aa-beltradar-my-sessions.png "AA Belt Radar (My Sessions)"
-[image: belt radar view session]: https://raw.githubusercontent.com/Geuthur/aa-beltradar/master/docs/images/aa-beltradar-view-session.png "AA Belt Radar (View Session)"
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W7W810Q5J4)

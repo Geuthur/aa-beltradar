@@ -37,6 +37,7 @@ Section Order:
 
 ### Changed
 
+- Requires Alliance Auth 5.5 or newer and django-eveonline-sde 2.0 or newer
 - Frontend: aa-geuthur-react 2.0.0
 - README: new layout with feature table, screenshot grid, step-by-step installation, permission and settings tables with current defaults and an update guide; translation details for developers moved to CONTRIBUTING.md
 - Frontend: `formatEta` and `renderHtml` live in `frontend/src/Utils/format.tsx` instead of aa-geuthur-react, which drops them (only this app used them)

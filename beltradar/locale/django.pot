@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA Belt Radar\n"
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/alliance-auth/aa-beltradar/\n"
-"POT-Creation-Date: 2026-11-24 09:52+0100\n"
+"POT-Creation-Date: 2026-12-09 13:34+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -118,11 +118,11 @@ msgstr ""
 msgid "No valid entries to add. Errors:"
 msgstr ""
 
-#: beltradar/api/snapshot.py:361
+#: beltradar/api/snapshot.py:329
 msgid "Snapshot added successfully."
 msgstr ""
 
-#: beltradar/api/snapshot.py:364
+#: beltradar/api/snapshot.py:332
 msgid "No valid entries to add. Missing types:"
 msgstr ""
 
@@ -191,11 +191,11 @@ msgstr ""
 msgid "Indicates whether this session is publicly accessible without public id."
 msgstr ""
 
-#: beltradar/models/beltradar.py:307
+#: beltradar/models/beltradar.py:262
 msgid "Optional link to a session for this belt timer."
 msgstr ""
 
-#: beltradar/models/beltradar.py:317
+#: beltradar/models/beltradar.py:272
 msgid "Indicates whether a notification has been sent for this timer."
 msgstr ""
 

@@ -30,9 +30,11 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [2.3.0] - 2026-12-09
+
 ### Fixed
 
-- Compressed price per m³ was 100 times too high; one unit of ore compresses to one compressed unit
+- Compressed price per m³ was 100 times too high (one unit of ore compresses to one compressed unit), and snapshots keep the market prices from snapshot time instead of current prices
 - Security (dev only): `i18next-scanner` uses the app's i18next through `overrides` instead of its bundled i18next 23 (GHSA-6jcc-5g8w-32mx); new plural keys get `_one`/`_other` instead of `_plural`; minimatch 11.0.10 (GHSA-3924-r96c-gp9w)
 
 ### Changed
@@ -402,4 +404,5 @@ Section Order:
 [2.0.1]: https://github.com/Geuthur/aa-beltradar/compare/v2.0.0...v2.0.1 "v2.0.1"
 [2.1.0]: https://github.com/Geuthur/aa-beltradar/compare/v2.0.1...v2.1.0 "v2.1.0"
 [2.2.0]: https://github.com/Geuthur/aa-beltradar/compare/v2.1.0...v2.2.0 "v2.2.0"
-[in development]: https://github.com/Geuthur/aa-beltradar/compare/v2.2.0...HEAD "In Development"
+[2.3.0]: https://github.com/Geuthur/aa-beltradar/compare/v2.2.0...v2.3.0 "v2.3.0"
+[in development]: https://github.com/Geuthur/aa-beltradar/compare/v2.3.0...HEAD "In Development"

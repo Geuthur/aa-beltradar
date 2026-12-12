@@ -41,6 +41,7 @@ Section Order:
 ### Changed
 
 - Ore snapshot shows prices per unit and the compressed value left in the belt
+- README: new session screenshot, features list the unit prices, the compressed value left and the ISK mined between snapshots
 
 ## [2.3.0] - 2026-12-09
 

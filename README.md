@@ -25,14 +25,14 @@ ______________________________________________________________________
 
 ## ✨ Features
 
-|     | Area                 | What you get                                                                                                                                                     |
-| :-: | :------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 📋  | **Survey sessions**  | Paste the "Mining Survey" text to add a snapshot to a session. Sessions are private or public; everyone who can see a session can add snapshots                  |
-| 📈  | **Mining analytics** | Mining speed in m³/s, remaining volume, progress, finish ETA and the expected belt type and size, per session and per snapshot                                   |
-| 💰  | **Ore value**        | Value of the remaining ore per m³ and income per hour, for raw and compressed ore, based on the average market prices from ESI                                   |
-| 📊  | **Charts**           | "Mined %" per ore, plus volume left (m³) as columns and mining speed (m³/s) as a line over time                                                                  |
-| ⏱️  | **Belt timers**      | Respawn timers for asteroid, array, mercoxit and ice belts. Created by hand, or automatically once 10% of the first snapshot's volume is left                    |
-| 🔔  | **Notifications**    | Alliance Auth notification (plus Discord direct message if a Discord bot is installed) when your timer has respawned, optional Discord webhook for public timers |
+|     | Area                 | What you get                                                                                                                                                              |
+| :-: | :------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 📋  | **Survey sessions**  | Paste the "Mining Survey" text to add a snapshot to a session. Sessions are private or public; everyone who can see a session can add snapshots                           |
+| 📈  | **Mining analytics** | Mining speed in m³/s, remaining volume, progress, finish ETA and the expected belt type and size, per session and per snapshot                                            |
+| 💰  | **Ore value**        | Price per unit and income per hour for raw and compressed ore, plus the compressed value left in the belt, based on the average market prices from ESI at snapshot time   |
+| 📊  | **Charts**           | "Mined %" per ore, plus volume left (m³) as columns and mining speed (m³/s) as a line over time, with the compressed ISK value mined between two snapshots in the tooltip |
+| ⏱️  | **Belt timers**      | Respawn timers for asteroid, array, mercoxit and ice belts. Created by hand, or automatically once 10% of the first snapshot's volume is left                             |
+| 🔔  | **Notifications**    | Alliance Auth notification (plus Discord direct message if a Discord bot is installed) when your timer has respawned, optional Discord webhook for public timers          |
 
 **Everywhere**
 

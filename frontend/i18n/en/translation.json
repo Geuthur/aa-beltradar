@@ -135,5 +135,6 @@
   "Could not save this setting. Your previous preference was restored.": "Could not save this setting. Your previous preference was restored.",
   "Price (ISK/Unit)": "Price (ISK/Unit)",
   "Price Compressed (ISK/Unit)": "Price Compressed (ISK/Unit)",
-  "Value Left Compressed (ISK)": "Value Left Compressed (ISK)"
+  "Value Left Compressed (ISK)": "Value Left Compressed (ISK)",
+  "Mined Value Compressed (ISK)": "Mined Value Compressed (ISK)"
 }

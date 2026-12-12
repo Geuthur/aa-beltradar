@@ -105,9 +105,9 @@ describe('TableColumns definitions', () => {
     });
 
     describe('getSnapshotColumns', () => {
-        it('returns 6 column definitions for snapshot ore list', () => {
+        it('returns 7 column definitions for snapshot ore list', () => {
             const columns = getSnapshotColumns(mockT);
-            expect(columns).toHaveLength(6);
+            expect(columns).toHaveLength(7);
 
             const headers = columns.map((col) =>
                 typeof col.header === 'string' ? col.header : undefined,
@@ -116,8 +116,9 @@ describe('TableColumns definitions', () => {
                 'trans_Ore',
                 'trans_Units Left',
                 'trans_Volume Left (m³)',
-                'trans_Price (ISK/m³)',
-                'trans_Price Compressed',
+                'trans_Price (ISK/Unit)',
+                'trans_Price Compressed (ISK/Unit)',
+                'trans_Value Left Compressed (ISK)',
                 'trans_Income Compressed (ISK/h)',
             ]);
         });
@@ -127,6 +128,13 @@ describe('TableColumns definitions', () => {
             const unitsCol = columns.find((col) => (col as { accessorKey?: string }).accessorKey === 'units');
             expect(unitsCol).toBeDefined();
             expect(typeof unitsCol?.cell).toBe('function');
+        });
+
+        it('has cell formatter for value left compressed', () => {
+            const columns = getSnapshotColumns(mockT);
+            const valueCol = columns.find((col) => (col as { accessorKey?: string }).accessorKey === 'value_cmp_left');
+            expect(valueCol).toBeDefined();
+            expect(typeof valueCol?.cell).toBe('function');
         });
     });
 });

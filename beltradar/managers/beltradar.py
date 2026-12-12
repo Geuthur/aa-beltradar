@@ -348,9 +348,10 @@ class BeltSurveySnapshotManager(models.Manager["BeltSurveySnapshotContext"]):
     def aggregate_entries_by_ore(
         self, entries: models.QuerySet["BeltSurveyEntryContext"]
     ) -> dict[str, dict[str, object]]:
-        """Aggregate survey entries by ore name, summing units and volume left.
+        """Aggregate survey entries by ore name, summing units, volume and value left.
 
         Prices are the market prices stored when the snapshot was created.
+        Value left is units left times the price per unit.
         """
         entries = list(entries.select_related("eve_type"))
         rate_per_h = self.current_rate_per_s() * 3600
@@ -369,12 +370,21 @@ class BeltSurveySnapshotManager(models.Manager["BeltSurveySnapshotContext"]):
                     ),
                     "units": 0,
                     "volume_left": 0.0,
+                    "price_unit": round(entry.price or 0),
+                    "price_cmp_unit": round(entry.price_compressed or 0),
                     "price_per_m3": price_per_m3,
                     "price_cmp_per_m3": price_cmp_per_m3,
+                    "value_left": 0,
+                    "value_cmp_left": 0,
                     "income_per_h": int(price_per_m3 * rate_per_h),
                     "income_cmp_per_h": int(price_cmp_per_m3 * rate_per_h),
                 }
-            aggregated[ore_name]["units"] += entry.units
+            units = entry.units or 0
+            aggregated[ore_name]["units"] += units
+            aggregated[ore_name]["value_left"] += int(units * (entry.price or 0))
+            aggregated[ore_name]["value_cmp_left"] += int(
+                units * (entry.price_compressed or 0)
+            )
             try:
                 vol_left = float(getattr(entry, "volume_left", None) or 0.0)
             except (TypeError, ValueError):

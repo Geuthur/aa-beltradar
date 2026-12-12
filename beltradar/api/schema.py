@@ -144,6 +144,8 @@ class OreSchema(Schema):
     volume_m3: int
     price_isk: float
     price_compressed: float | None = None
+    value_left: int | None = None
+    value_cmp_left: int | None = None
     income_per_h: float | None = None
     income_cmp_per_h: float | None = None
     html: str | None = None

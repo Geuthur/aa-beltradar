@@ -49,8 +49,6 @@
   "Ore": "Ore",
   "Units Left": "Units Left",
   "Volume Left (m³)": "Volume Left (m³)",
-  "Price (ISK/m³)": "Price (ISK/m³)",
-  "Price Compressed": "Price Compressed",
   "Income Compressed (ISK/h)": "Income Compressed (ISK/h)",
   "No Data Available": "No Data Available",
   "My Belt Radar": "My Belt Radar",
@@ -134,5 +132,8 @@
   "Manage your Belt Radar preferences.": "Manage your Belt Radar preferences.",
   "Disable all notifications": "Disable all notifications",
   "When enabled, Belt Radar will not send notifications to your Alliance Auth or Discord account.": "When enabled, Belt Radar will not send notifications to your Alliance Auth or Discord account.",
-  "Could not save this setting. Your previous preference was restored.": "Could not save this setting. Your previous preference was restored."
+  "Could not save this setting. Your previous preference was restored.": "Could not save this setting. Your previous preference was restored.",
+  "Price (ISK/Unit)": "Price (ISK/Unit)",
+  "Price Compressed (ISK/Unit)": "Price Compressed (ISK/Unit)",
+  "Value Left Compressed (ISK)": "Value Left Compressed (ISK)"
 }

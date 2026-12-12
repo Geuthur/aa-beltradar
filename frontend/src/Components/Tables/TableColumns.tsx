@@ -124,8 +124,9 @@ export function getSnapshotColumns(
     const tOre = t("Ore");
     const tUnitsLeft = t("Units Left");
     const tVolumeLeft = t("Volume Left (m³)");
-    const tPriceISK = t("Price (ISK/m³)");
-    const tPriceCompressed = t("Price Compressed");
+    const tPriceISK = t("Price (ISK/Unit)");
+    const tPriceCompressed = t("Price Compressed (ISK/Unit)");
+    const tValueLeftCompressed = t("Value Left Compressed (ISK)");
     const tIncomeCompressed = t("Income Compressed (ISK/h)");
 
     return [
@@ -146,6 +147,10 @@ export function getSnapshotColumns(
         }),
         columnHelper.accessor('price_compressed', {
             header: tPriceCompressed,
+            cell: ({ getValue }) => formatNumber(Number(getValue())),
+        }),
+        columnHelper.accessor('value_cmp_left', {
+            header: tValueLeftCompressed,
             cell: ({ getValue }) => formatNumber(Number(getValue())),
         }),
         columnHelper.accessor('income_cmp_per_h', {

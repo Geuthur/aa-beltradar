@@ -420,6 +420,8 @@ class TestAggregateEntriesByOre(AuthTestCase):
         self.assertEqual(result["Veldspar"]["units"], 1000)
         self.assertEqual(result["Veldspar"]["price_per_m3"], 100)
         self.assertEqual(result["Veldspar"]["price_cmp_per_m3"], 120)
+        self.assertEqual(result["Veldspar"]["price_unit"], 10.0)
+        self.assertEqual(result["Veldspar"]["price_cmp_unit"], 12.0)
 
     def test_should_calculate_income_per_hour(self):
         # given
@@ -445,3 +447,45 @@ class TestAggregateEntriesByOre(AuthTestCase):
         # 122 ISK/m3 and 236 ISK/m3 at 1,717 m3/s over 3,600 s
         self.assertEqual(result["Glacial Mass"]["income_per_h"], 754_106_400)
         self.assertEqual(result["Glacial Mass"]["income_cmp_per_h"], 1_458_763_200)
+
+    def test_should_calculate_value_left(self):
+        # given
+        ore = ItemTypeFactory(name="Glacial Mass", volume=1000)
+        snapshot = BeltSnapshotFactory(session=self.session)
+        for units in (300, 70):
+            BeltSurveyEntryFactory(
+                snapshot=snapshot,
+                eve_type=ore,
+                units=units,
+                volume_left=units * 1000.0,
+                price=122000.0,
+                price_compressed=209200.0,
+            )
+        # when
+        result = self.session.br_snapshots.aggregate_entries_by_ore(
+            entries=BeltSurveyEntry.objects.filter(snapshot=snapshot)
+        )
+        # then
+        # 370 units left at 122,000 and 209,200 ISK per unit
+        self.assertEqual(result["Glacial Mass"]["value_left"], 45_140_000)
+        self.assertEqual(result["Glacial Mass"]["value_cmp_left"], 77_404_000)
+
+    def test_should_calculate_no_value_without_price(self):
+        # given
+        ore = ItemTypeFactory(name="Glacial Mass", volume=1000)
+        snapshot = BeltSnapshotFactory(session=self.session)
+        BeltSurveyEntryFactory(
+            snapshot=snapshot,
+            eve_type=ore,
+            units=370,
+            volume_left=370000.0,
+            price=None,
+            price_compressed=None,
+        )
+        # when
+        result = self.session.br_snapshots.aggregate_entries_by_ore(
+            entries=BeltSurveyEntry.objects.filter(snapshot=snapshot)
+        )
+        # then
+        self.assertEqual(result["Glacial Mass"]["price_cmp_unit"], 0)
+        self.assertEqual(result["Glacial Mass"]["value_cmp_left"], 0)

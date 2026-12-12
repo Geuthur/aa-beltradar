@@ -34,6 +34,10 @@ Section Order:
 
 - Income (ISK/h) and Income Compressed (ISK/h) showed ISK per second instead of ISK per hour
 
+### Changed
+
+- Ore snapshot shows prices per unit and the compressed value left in the belt
+
 ## [2.3.0] - 2026-12-09
 
 ### Added

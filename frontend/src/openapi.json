@@ -1579,6 +1579,28 @@
             ],
             "title": "Price Compressed"
           },
+          "value_left": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Left"
+          },
+          "value_cmp_left": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Cmp Left"
+          },
           "income_per_h": {
             "anyOf": [
               {

@@ -692,6 +692,10 @@ export interface components {
             price_isk: number;
             /** Price Compressed */
             price_compressed?: number | null;
+            /** Value Left */
+            value_left?: number | null;
+            /** Value Cmp Left */
+            value_cmp_left?: number | null;
             /** Income Per H */
             income_per_h?: number | null;
             /** Income Cmp Per H */

@@ -134,5 +134,8 @@
   "Manage your Belt Radar preferences.": "Manage your Belt Radar preferences.",
   "Disable all notifications": "Disable all notifications",
   "When enabled, Belt Radar will not send notifications to your Alliance Auth or Discord account.": "When enabled, Belt Radar will not send notifications to your Alliance Auth or Discord account.",
-  "Could not save this setting. Your previous preference was restored.": "Could not save this setting. Your previous preference was restored."
+  "Could not save this setting. Your previous preference was restored.": "Could not save this setting. Your previous preference was restored.",
+  "Price (ISK/Unit)": "Price (ISK/Unit)",
+  "Price Compressed (ISK/Unit)": "Price Compressed (ISK/Unit)",
+  "Value Left Compressed (ISK)": "Value Left Compressed (ISK)"
 }

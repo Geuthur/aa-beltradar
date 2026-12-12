@@ -119,8 +119,10 @@ class BeltRadarApiEndpoints:
                     name=ore_name,
                     units=ore_data["units"],
                     volume_m3=ore_data["volume_left"],
-                    price_isk=ore_data["price_per_m3"],
-                    price_compressed=ore_data["price_cmp_per_m3"],
+                    price_isk=ore_data["price_unit"],
+                    price_compressed=ore_data["price_cmp_unit"],
+                    value_left=ore_data["value_left"],
+                    value_cmp_left=ore_data["value_cmp_left"],
                     income_per_h=ore_data["income_per_h"],
                     income_cmp_per_h=ore_data["income_cmp_per_h"],
                 )

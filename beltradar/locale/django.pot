@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA Belt Radar\n"
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/alliance-auth/aa-beltradar/\n"
-"POT-Creation-Date: 2026-12-09 23:02+0100\n"
+"POT-Creation-Date: 2026-12-12 12:56+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -25,12 +25,16 @@ msgstr ""
 msgid "Mined %"
 msgstr ""
 
-#: beltradar/api/helpers/charts.py:108
+#: beltradar/api/helpers/charts.py:109
 msgid "Volume Left (m³)"
 msgstr ""
 
-#: beltradar/api/helpers/charts.py:113
+#: beltradar/api/helpers/charts.py:114
 msgid "Speed (m³/s)"
+msgstr ""
+
+#: beltradar/api/helpers/charts.py:119
+msgid "Mined Value Compressed (ISK)"
 msgstr ""
 
 #: beltradar/api/menu.py:35 beltradar/templates/beltradar/base.html:5
@@ -64,8 +68,8 @@ msgid "Private"
 msgstr ""
 
 #: beltradar/api/session.py:192 beltradar/api/session.py:359
-#: beltradar/api/session.py:404 beltradar/api/snapshot.py:184
-#: beltradar/api/snapshot.py:236 beltradar/api/timer.py:68
+#: beltradar/api/session.py:404 beltradar/api/snapshot.py:186
+#: beltradar/api/snapshot.py:238 beltradar/api/timer.py:68
 #: beltradar/api/timer.py:236 beltradar/api/timer.py:309
 #: beltradar/api/timer.py:369
 msgid "Permission Denied."
@@ -75,7 +79,7 @@ msgstr ""
 msgid "Session added successfully."
 msgstr ""
 
-#: beltradar/api/session.py:323 beltradar/api/snapshot.py:250
+#: beltradar/api/session.py:323 beltradar/api/snapshot.py:252
 #: beltradar/api/timer.py:202 beltradar/api/timer.py:407
 msgid "Invalid input data. Please check the format and try again."
 msgstr ""
@@ -100,29 +104,29 @@ msgstr ""
 msgid "Session updated successfully."
 msgstr ""
 
-#: beltradar/api/snapshot.py:188 beltradar/api/snapshot.py:240
+#: beltradar/api/snapshot.py:190 beltradar/api/snapshot.py:242
 #: beltradar/api/timer.py:240 beltradar/api/timer.py:313
 #: beltradar/api/timer.py:373
 msgid "Requested resource not found."
 msgstr ""
 
-#: beltradar/api/snapshot.py:195
+#: beltradar/api/snapshot.py:197
 msgid "No entries found for the given snapshot."
 msgstr ""
 
-#: beltradar/api/snapshot.py:199
+#: beltradar/api/snapshot.py:201
 msgid "Snapshot deleted successfully."
 msgstr ""
 
-#: beltradar/api/snapshot.py:261
+#: beltradar/api/snapshot.py:263
 msgid "No valid entries to add. Errors:"
 msgstr ""
 
-#: beltradar/api/snapshot.py:329
+#: beltradar/api/snapshot.py:331
 msgid "Snapshot added successfully."
 msgstr ""
 
-#: beltradar/api/snapshot.py:332
+#: beltradar/api/snapshot.py:334
 msgid "No valid entries to add. Missing types:"
 msgstr ""
 

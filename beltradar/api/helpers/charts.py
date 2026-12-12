@@ -89,6 +89,7 @@ def generate_apex_chart_traffic_data(session: BeltSurveySession):
     categories = []
     volume_left = []
     rate_per_s = []
+    mined_value = session.br_snapshots.mined_value_per_snapshot()
     series: list[schema.ApexChartSeriesDataSchema] = []
 
     # Loop through each snapshot and collect data for the chart
@@ -111,6 +112,11 @@ def generate_apex_chart_traffic_data(session: BeltSurveySession):
     series.append(
         schema.ApexChartSeriesDataSchema(
             name=str(_("Speed (m³/s)")), data=rate_per_s, type="line"
+        )
+    )
+    series.append(
+        schema.ApexChartSeriesDataSchema(
+            name=str(_("Mined Value Compressed (ISK)")), data=mined_value, type="line"
         )
     )
 

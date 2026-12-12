@@ -489,3 +489,70 @@ class TestAggregateEntriesByOre(AuthTestCase):
         # then
         self.assertEqual(result["Glacial Mass"]["price_cmp_unit"], 0)
         self.assertEqual(result["Glacial Mass"]["value_cmp_left"], 0)
+
+
+class TestMinedValuePerSnapshot(AuthTestCase):
+    """Test BeltSurveySnapshot.objects.mined_value_per_snapshot."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.ore = ItemTypeFactory(name="Glacial Mass", volume=1000)
+        cls.other_ore = ItemTypeFactory(name="Blue Ice", volume=1000)
+
+    def _snapshot(self, session, minute, entries):
+        snapshot = BeltSnapshotFactory(
+            session=session,
+            timestamp=timezone.now().replace(hour=10, minute=minute, second=0),
+        )
+        for eve_type, units, price_compressed in entries:
+            BeltSurveyEntryFactory(
+                snapshot=snapshot,
+                eve_type=eve_type,
+                units=units,
+                volume_left=units * 1000.0,
+                price=1.0,
+                price_compressed=price_compressed,
+            )
+        return snapshot
+
+    def test_should_return_nothing_without_snapshots(self):
+        # given
+        session = BeltSessionFactory(owner=self.user)
+        # when / then
+        self.assertEqual(session.br_snapshots.mined_value_per_snapshot(), [])
+
+    def test_should_value_mined_units_with_compressed_price(self):
+        # given
+        session = BeltSessionFactory(owner=self.user)
+        self._snapshot(session, 0, [(self.ore, 300, 200.0), (self.ore, 70, 200.0)])
+        self._snapshot(session, 5, [(self.ore, 250, 210.0), (self.ore, 70, 210.0)])
+        self._snapshot(session, 10, [(self.ore, 100, 210.0)])
+        # when
+        result = session.br_snapshots.mined_value_per_snapshot()
+        # then
+        # 50 units at 210 ISK, then 220 units at 210 ISK
+        self.assertEqual(result, [0, 10_500, 46_200])
+
+    def test_should_count_an_ore_type_that_is_gone(self):
+        # given
+        session = BeltSessionFactory(owner=self.user)
+        self._snapshot(
+            session, 0, [(self.ore, 100, 200.0), (self.other_ore, 10, 500.0)]
+        )
+        self._snapshot(session, 5, [(self.ore, 100, 200.0)])
+        # when
+        result = session.br_snapshots.mined_value_per_snapshot()
+        # then
+        # the mined out ore keeps the price of the older snapshot
+        self.assertEqual(result, [0, 5_000])
+
+    def test_should_not_count_ore_that_grew_or_has_no_price(self):
+        # given
+        session = BeltSessionFactory(owner=self.user)
+        self._snapshot(session, 0, [(self.ore, 100, 200.0), (self.other_ore, 10, None)])
+        self._snapshot(session, 5, [(self.ore, 150, 200.0), (self.other_ore, 5, None)])
+        # when
+        result = session.br_snapshots.mined_value_per_snapshot()
+        # then
+        self.assertEqual(result, [0, 0])

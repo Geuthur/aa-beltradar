@@ -30,6 +30,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Added
+
+- Mining Speed chart shows the compressed ISK value mined since the previous snapshot in the tooltip
+
 ### Fixed
 
 - Income (ISK/h) and Income Compressed (ISK/h) showed ISK per second instead of ISK per hour

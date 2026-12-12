@@ -22,6 +22,7 @@ export function TrafficChart({ data, isLoading }: TrafficChartProps) {
     const tMiningSpeed = t("Mining Speed");
     const tVolumeLeft = t("Volume Left (m³)");
     const tSpeed = t("Speed (m³/s)");
+    const tMinedValue = t("Mined Value Compressed (ISK)");
     const tNoData = t("No mining chart data available.");
     const tLoading = t("Loading...");
 
@@ -43,11 +44,15 @@ export function TrafficChart({ data, isLoading }: TrafficChartProps) {
                 foreColor: '#a1a1aa',
                 toolbar: { show: false },
             },
-            colors: ['#10b981', '#f59e0b'],
+            colors: ['#10b981', '#f59e0b', '#eab308'],
             grid: { borderColor: '#27272a' },
             stroke: {
-                width: [0, 4],
+                // The mined value has no line of its own, it only shows in the tooltip
+                width: [0, 4, 0],
                 curve: 'smooth',
+            },
+            markers: {
+                size: [0, 0, 0],
             },
             title: {
                 text: tMiningSpeed,
@@ -76,6 +81,12 @@ export function TrafficChart({ data, isLoading }: TrafficChartProps) {
                         formatter: (val: number) => Number(val).toLocaleString(),
                     },
                 },
+                {
+                    show: false,
+                    title: {
+                        text: tMinedValue,
+                    },
+                },
             ],
             tooltip: {
                 shared: true,
@@ -87,6 +98,8 @@ export function TrafficChart({ data, isLoading }: TrafficChartProps) {
                             return `${Number(val).toLocaleString()} m³`;
                         } else if (sIndex === 1) {
                             return `${Number(val).toLocaleString()} m³/s`;
+                        } else if (sIndex === 2) {
+                            return `${Number(val).toLocaleString()} ISK`;
                         }
                         return String(val);
                     },
@@ -96,7 +109,7 @@ export function TrafficChart({ data, isLoading }: TrafficChartProps) {
                 mode: 'dark',
             },
         }),
-        [categories, tMiningSpeed, tVolumeLeft, tSpeed],
+        [categories, tMiningSpeed, tVolumeLeft, tSpeed, tMinedValue],
     );
 
     if (isLoading) {

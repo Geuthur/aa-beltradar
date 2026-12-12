@@ -159,6 +159,45 @@ class BeltSurveySnapshotQuerySet(models.QuerySet["BeltSurveySnapshotContext"]):
             return active_rate
         return mined / seconds
 
+    def mined_value_per_snapshot(self) -> list[int]:
+        """Compressed ISK value mined since the previous snapshot, one value per snapshot.
+
+        Per ore type, the units that disappeared since the previous snapshot are
+        valued at the compressed unit price stored with the newer snapshot (falling
+        back to the older one). Ore types that grew are not counted, so price
+        changes and newly scanned asteroids do not show up as mined value.
+        The first snapshot has nothing to compare with and gets 0.
+        """
+        snapshot_ids = list(self.order_by("timestamp").values_list("pk", flat=True))
+        rows = (
+            self.order_by()
+            .values("pk", "asteroids__eve_type_id")
+            .annotate(
+                units=models.Sum("asteroids__units"),
+                price=models.Max("asteroids__price_compressed"),
+            )
+        )
+        ores: dict[int, dict[int, tuple[int, float]]] = {pk: {} for pk in snapshot_ids}
+        for row in rows:
+            if row["asteroids__eve_type_id"] is None:
+                continue
+            ores[row["pk"]][row["asteroids__eve_type_id"]] = (
+                row["units"] or 0,
+                row["price"] or 0.0,
+            )
+
+        mined_values = [0] if snapshot_ids else []
+        for previous_pk, current_pk in zip(snapshot_ids, snapshot_ids[1:]):
+            previous, current = ores[previous_pk], ores[current_pk]
+            value = 0.0
+            for eve_type_id, (units_before, price_before) in previous.items():
+                units_now, price_now = current.get(eve_type_id, (0, 0.0))
+                mined_units = units_before - units_now
+                if mined_units > 0:
+                    value += mined_units * (price_now or price_before)
+            mined_values.append(int(value))
+        return mined_values
+
     def belt_size_m3(self):
         """Get the total volume_left for all entries in this queryset."""
         belt_size = self.aggregate(total_volume=models.Sum("asteroids__volume_left"))[
@@ -321,6 +360,10 @@ class BeltSurveySnapshotManager(models.Manager["BeltSurveySnapshotContext"]):
     def current_rate_per_s(self) -> float:
         """Calculate the current mining rate in m3/s, matching the traffic chart."""
         return self.get_queryset().current_rate_per_s()
+
+    def mined_value_per_snapshot(self) -> list[int]:
+        """Compressed ISK value mined since the previous snapshot, one value per snapshot."""
+        return self.get_queryset().mined_value_per_snapshot()
 
     def session_progress_percentage(
         self,

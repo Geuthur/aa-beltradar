@@ -353,7 +353,7 @@ class BeltSurveySnapshotManager(models.Manager["BeltSurveySnapshotContext"]):
         Prices are the market prices stored when the snapshot was created.
         """
         entries = list(entries.select_related("eve_type"))
-        rate_per_s = self.current_rate_per_s()
+        rate_per_h = self.current_rate_per_s() * 3600
 
         aggregated: dict[str, dict[str, object]] = {}
         for entry in entries:
@@ -371,8 +371,8 @@ class BeltSurveySnapshotManager(models.Manager["BeltSurveySnapshotContext"]):
                     "volume_left": 0.0,
                     "price_per_m3": price_per_m3,
                     "price_cmp_per_m3": price_cmp_per_m3,
-                    "income_per_h": int(price_per_m3 * rate_per_s),
-                    "income_cmp_per_h": int(price_cmp_per_m3 * rate_per_s),
+                    "income_per_h": int(price_per_m3 * rate_per_h),
+                    "income_cmp_per_h": int(price_cmp_per_m3 * rate_per_h),
                 }
             aggregated[ore_name]["units"] += entry.units
             try:

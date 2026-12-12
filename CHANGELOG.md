@@ -30,6 +30,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Fixed
+
+- Income (ISK/h) and Income Compressed (ISK/h) showed ISK per second instead of ISK per hour
+
 ## [2.3.0] - 2026-12-09
 
 ### Added

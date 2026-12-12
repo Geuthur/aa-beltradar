@@ -1,5 +1,6 @@
 # Standard Library
 from decimal import Decimal
+from unittest.mock import patch
 
 # Third Party
 import pook
@@ -419,3 +420,28 @@ class TestAggregateEntriesByOre(AuthTestCase):
         self.assertEqual(result["Veldspar"]["units"], 1000)
         self.assertEqual(result["Veldspar"]["price_per_m3"], 100)
         self.assertEqual(result["Veldspar"]["price_cmp_per_m3"], 120)
+
+    def test_should_calculate_income_per_hour(self):
+        # given
+        ore = ItemTypeFactory(name="Glacial Mass", volume=1000)
+        snapshot = BeltSnapshotFactory(session=self.session)
+        BeltSurveyEntryFactory(
+            snapshot=snapshot,
+            eve_type=ore,
+            units=370,
+            volume_left=370000.0,
+            price=122000.0,
+            price_compressed=236000.0,
+        )
+        # when
+        with patch(
+            "beltradar.managers.beltradar.BeltSurveySnapshotQuerySet.current_rate_per_s",
+            return_value=1717.0,
+        ):
+            result = self.session.br_snapshots.aggregate_entries_by_ore(
+                entries=BeltSurveyEntry.objects.filter(snapshot=snapshot)
+            )
+        # then
+        # 122 ISK/m3 and 236 ISK/m3 at 1,717 m3/s over 3,600 s
+        self.assertEqual(result["Glacial Mass"]["income_per_h"], 754_106_400)
+        self.assertEqual(result["Glacial Mass"]["income_cmp_per_h"], 1_458_763_200)

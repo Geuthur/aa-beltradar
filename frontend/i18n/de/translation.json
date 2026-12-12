@@ -45,8 +45,6 @@
   "Ore": "Erz",
   "Units Left": "Verbleibende Einheiten",
   "Volume Left (m³)": "Verbleibendes Volumen (m³)",
-  "Price (ISK/m³)": "Preis (ISK/m³)",
-  "Price Compressed": "Preis komprimiert",
   "Income Compressed (ISK/h)": "Einkommen komprimiert (ISK/h)",
   "No Data Available": "Keine Daten verfügbar",
   "My Belt Radar": "Mein Belt-Radar",
@@ -134,5 +132,9 @@
   "Min": "Min",
   "Max": "Max",
   "Filter": "Filter",
-  "Name": "Name"
+  "Name": "Name",
+  "Price (ISK/Unit)": "Preis (ISK/Einheit)",
+  "Price Compressed (ISK/Unit)": "Preis komprimiert (ISK/Einheit)",
+  "Value Left Compressed (ISK)": "Restwert komprimiert (ISK)",
+  "Mined Value Compressed (ISK)": "Abgebauter Wert komprimiert (ISK)"
 }

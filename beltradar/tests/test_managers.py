@@ -420,8 +420,8 @@ class TestAggregateEntriesByOre(AuthTestCase):
         self.assertEqual(result["Veldspar"]["units"], 1000)
         self.assertEqual(result["Veldspar"]["price_per_m3"], 100)
         self.assertEqual(result["Veldspar"]["price_cmp_per_m3"], 120)
-        self.assertEqual(result["Veldspar"]["price_unit"], 10.0)
-        self.assertEqual(result["Veldspar"]["price_cmp_unit"], 12.0)
+        self.assertEqual(result["Veldspar"]["price_unit"], 10)
+        self.assertEqual(result["Veldspar"]["price_cmp_unit"], 12)
 
     def test_should_calculate_income_per_hour(self):
         # given

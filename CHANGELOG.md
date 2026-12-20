@@ -30,6 +30,8 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [2.6.0] - 2026-12-20
+
 ### Changed
 
 - Frontend: aa-geuthur-react 2.1.0, more contrast for small texts, tables can be sorted with the keyboard
@@ -441,4 +443,5 @@ Section Order:
 [2.3.0]: https://github.com/Geuthur/aa-beltradar/compare/v2.2.0...v2.3.0 "v2.3.0"
 [2.4.0]: https://github.com/Geuthur/aa-beltradar/compare/v2.3.0...v2.4.0 "v2.4.0"
 [2.5.0]: https://github.com/Geuthur/aa-beltradar/compare/v2.4.0...v2.5.0 "v2.5.0"
-[in development]: https://github.com/Geuthur/aa-beltradar/compare/v2.5.0...HEAD "In Development"
+[2.6.0]: https://github.com/Geuthur/aa-beltradar/compare/v2.5.0...v2.6.0 "v2.6.0"
+[in development]: https://github.com/Geuthur/aa-beltradar/compare/v2.6.0...HEAD "In Development"

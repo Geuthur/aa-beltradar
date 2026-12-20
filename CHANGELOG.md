@@ -30,9 +30,11 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [2.5.0] - 2026-12-20
+
 ### Fixed
 
-- [FIX] Weblate project slug in `.make/config.ini` is `allianceauth` (was `alliance-auth`), so `Report-Msgid-Bugs-To` in the translation files points to the right Weblate page
+- Weblate project slug in `.make/config.ini` is `allianceauth` (was `alliance-auth`), so `Report-Msgid-Bugs-To` in the translation files points to the right Weblate page
 
 ### Changed
 
@@ -434,4 +436,5 @@ Section Order:
 [2.2.0]: https://github.com/Geuthur/aa-beltradar/compare/v2.1.0...v2.2.0 "v2.2.0"
 [2.3.0]: https://github.com/Geuthur/aa-beltradar/compare/v2.2.0...v2.3.0 "v2.3.0"
 [2.4.0]: https://github.com/Geuthur/aa-beltradar/compare/v2.3.0...v2.4.0 "v2.4.0"
-[in development]: https://github.com/Geuthur/aa-beltradar/compare/v2.4.0...HEAD "In Development"
+[2.5.0]: https://github.com/Geuthur/aa-beltradar/compare/v2.4.0...v2.5.0 "v2.5.0"
+[in development]: https://github.com/Geuthur/aa-beltradar/compare/v2.5.0...HEAD "In Development"

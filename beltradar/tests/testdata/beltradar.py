@@ -3,6 +3,8 @@ import secrets
 
 # Third Party
 import factory
+
+# Alliance Auth (External Libs)
 from evesde_factory.allianceauth import (
     BaseMetaFactory,
     EveCharacterFactory,

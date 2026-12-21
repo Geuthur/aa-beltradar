@@ -4,12 +4,12 @@
 import statistics
 from typing import TYPE_CHECKING
 
-# Third Party
-from eve_sde.models import ItemType
-
 # Django
 from django.db import models
 from django.utils import timezone
+
+# Alliance Auth (External Libs)
+from eve_sde.models import ItemType
 
 # AA Belt Radar
 from beltradar.app_settings import BELT_RADAR_BULK_BATCH_SIZE

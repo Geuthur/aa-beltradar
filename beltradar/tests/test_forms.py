@@ -26,7 +26,9 @@ class TestAddSurveyForm(NoSocketsTestCase):
         self.assertIn("raw_data", form.errors)
 
     def test_parse_ore_data_valid(self):
-        raw_data = "Mercoxit III-Grade*	1 433	57 320	m3 24 200 000 ISK	488 km"
+        raw_data = (
+            "Mercoxit III-Grade*	1 433	57 320	m3 24 200 000 ISK	488 km"
+        )
         form = AddSnapshotForm(data={"raw_data": raw_data})
         self.assertTrue(form.is_valid())
         parsed_ores = form.cleaned_data["raw_data"].ore_list
@@ -46,7 +48,9 @@ class TestAddSurveyForm(NoSocketsTestCase):
         self.assertEqual(len(form.cleaned_data["raw_data"].ore_list), 2)
 
     def test_parse_ore_data_price_decimal_comma(self):
-        raw_data = "Mercoxit III-Grade*	1 433	57 320 m3	24 200 000,00 ISK	488 km"
+        raw_data = (
+            "Mercoxit III-Grade*	1 433	57 320 m3	24 200 000,00 ISK	488 km"
+        )
         form = AddSnapshotForm(data={"raw_data": raw_data})
         self.assertTrue(form.is_valid())
         self.assertEqual(
@@ -65,7 +69,9 @@ class TestAddSurveyForm(NoSocketsTestCase):
         self.assertIn("raw_data", form.errors)
 
     def test_parse_ore_data_removes_formatting(self):
-        raw_data = "Mercoxit III-Grade*	1 433	57 320 m3	24 200 000,00 ISK	488 km"
+        raw_data = (
+            "Mercoxit III-Grade*	1 433	57 320 m3	24 200 000,00 ISK	488 km"
+        )
         form = AddSnapshotForm(data={"raw_data": raw_data})
         self.assertTrue(form.is_valid())
         parsed_ores = form.cleaned_data["raw_data"].ore_list

@@ -2,7 +2,6 @@
 from http import HTTPStatus
 
 # Third Party
-from eve_sde.models import ItemType
 from ninja import NinjaAPI
 
 # Django
@@ -10,6 +9,9 @@ from django.core.exceptions import ObjectDoesNotExist
 from django.db import models, transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
+
+# Alliance Auth (External Libs)
+from eve_sde.models import ItemType
 
 # AA Belt Radar
 from beltradar import forms

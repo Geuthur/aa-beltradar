@@ -4,9 +4,6 @@
 import uuid
 from typing import TYPE_CHECKING
 
-# Third Party
-from eve_sde.models import ItemType
-
 # Django
 from django.core.exceptions import ObjectDoesNotExist
 from django.db import models
@@ -16,6 +13,9 @@ from django.utils.translation import gettext_lazy as _
 
 # Alliance Auth
 from allianceauth.authentication.models import User
+
+# Alliance Auth (External Libs)
+from eve_sde.models import ItemType
 
 # AA Belt Radar
 from beltradar.constants import AUTO_TIMER_REMAINING_SHARE
@@ -338,7 +338,6 @@ class BeltTimer(models.Model):
 
 
 class EveMarketPrice(models.Model):
-
     objects: EveMarketPriceManager = EveMarketPriceManager()
 
     class Meta:

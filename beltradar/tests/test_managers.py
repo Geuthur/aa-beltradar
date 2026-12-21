@@ -4,15 +4,17 @@ from unittest.mock import patch
 
 # Third Party
 import pook
-from evesde_factory.allianceauth import EveCharacterFactory, UserFactory
-from evesde_factory.eve_sde import ItemTypeFactory
-from evesde_factory.utils import add_character_to_user
 
 # Django
 from django.utils import timezone
 
 # Alliance Auth
 from allianceauth.eveonline.models import EveCharacter
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import EveCharacterFactory, UserFactory
+from evesde_factory.eve_sde import ItemTypeFactory
+from evesde_factory.utils import add_character_to_user
 
 # AA Belt Radar
 from beltradar.models import (

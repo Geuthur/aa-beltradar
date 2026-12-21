@@ -2,12 +2,12 @@
 from datetime import timedelta
 from http import HTTPStatus
 
-# Third Party
-from evesde_factory.eve_sde import ItemTypeFactory
-
 # Django
 from django.urls import reverse
 from django.utils import timezone
+
+# Alliance Auth (External Libs)
+from evesde_factory.eve_sde import ItemTypeFactory
 
 # AA Belt Radar
 from beltradar.models import BeltSurveySession, BeltTimer

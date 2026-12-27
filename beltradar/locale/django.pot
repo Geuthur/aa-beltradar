@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA Belt Radar\n"
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/allianceauth/aa-beltradar/\n"
-"POT-Creation-Date: 2026-12-20 17:40+0100\n"
+"POT-Creation-Date: 2026-12-27 19:11+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -51,7 +51,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: beltradar/api/session.py:124 beltradar/api/snapshot.py:70
+#: beltradar/api/session.py:124 beltradar/api/snapshot.py:72
 msgid "Belt Session not found or not public."
 msgstr ""
 
@@ -68,8 +68,8 @@ msgid "Private"
 msgstr ""
 
 #: beltradar/api/session.py:192 beltradar/api/session.py:359
-#: beltradar/api/session.py:404 beltradar/api/snapshot.py:186
-#: beltradar/api/snapshot.py:238 beltradar/api/timer.py:68
+#: beltradar/api/session.py:404 beltradar/api/snapshot.py:188
+#: beltradar/api/snapshot.py:240 beltradar/api/timer.py:68
 #: beltradar/api/timer.py:236 beltradar/api/timer.py:309
 #: beltradar/api/timer.py:369
 msgid "Permission Denied."
@@ -79,7 +79,7 @@ msgstr ""
 msgid "Session added successfully."
 msgstr ""
 
-#: beltradar/api/session.py:323 beltradar/api/snapshot.py:252
+#: beltradar/api/session.py:323 beltradar/api/snapshot.py:254
 #: beltradar/api/timer.py:202 beltradar/api/timer.py:407
 msgid "Invalid input data. Please check the format and try again."
 msgstr ""
@@ -104,29 +104,29 @@ msgstr ""
 msgid "Session updated successfully."
 msgstr ""
 
-#: beltradar/api/snapshot.py:190 beltradar/api/snapshot.py:242
+#: beltradar/api/snapshot.py:192 beltradar/api/snapshot.py:244
 #: beltradar/api/timer.py:240 beltradar/api/timer.py:313
 #: beltradar/api/timer.py:373
 msgid "Requested resource not found."
 msgstr ""
 
-#: beltradar/api/snapshot.py:197
+#: beltradar/api/snapshot.py:199
 msgid "No entries found for the given snapshot."
 msgstr ""
 
-#: beltradar/api/snapshot.py:201
+#: beltradar/api/snapshot.py:203
 msgid "Snapshot deleted successfully."
 msgstr ""
 
-#: beltradar/api/snapshot.py:263
+#: beltradar/api/snapshot.py:265
 msgid "No valid entries to add. Errors:"
 msgstr ""
 
-#: beltradar/api/snapshot.py:331
+#: beltradar/api/snapshot.py:333
 msgid "Snapshot added successfully."
 msgstr ""
 
-#: beltradar/api/snapshot.py:334
+#: beltradar/api/snapshot.py:336
 msgid "No valid entries to add. Missing types:"
 msgstr ""
 

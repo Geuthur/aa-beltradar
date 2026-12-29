@@ -306,10 +306,11 @@ class BeltTimer(models.Model):
                 self.eta = now + timezone.timedelta(hours=8)
             elif self.belt_size == BeltSizeChoice.ENORMOUS:
                 self.eta = now + timezone.timedelta(hours=12)
-        # Ice belts have a fixed respawn time of 8 hours (https://wiki.eveuniversity.org/Ice_harvesting#Ice_belts)
+        # The wiki lists a fixed respawn time of 8 hours for ice belts (https://wiki.eveuniversity.org/Ice_harvesting#Ice_belts)
         if self.belt_type == BeltTypeChoice.ICE_BELT:
             if self.belt_size == BeltSizeChoice.ICE:
-                self.eta = now + timezone.timedelta(hours=8)
+                # Reduced to 6 Hours since every test respawns at 6 hours
+                self.eta = now + timezone.timedelta(hours=6)
         return self.eta
 
     def save(self, *args, **kwargs):

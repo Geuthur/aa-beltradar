@@ -30,6 +30,8 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [2.5.3] - 2026-12-29
+
 ### Fixed
 
 - Belt timer: ice belts respawn after 6 hours instead of 8
@@ -458,4 +460,5 @@ Section Order:
 [2.5.0]: https://github.com/Geuthur/aa-beltradar/compare/v2.4.0...v2.5.0 "v2.5.0"
 [2.5.1]: https://github.com/Geuthur/aa-beltradar/compare/v2.5.0...v2.5.1 "v2.5.1"
 [2.5.2]: https://github.com/Geuthur/aa-beltradar/compare/v2.5.1...v2.5.2 "v2.5.2"
-[in development]: https://github.com/Geuthur/aa-beltradar/compare/v2.5.2...HEAD "In Development"
+[2.5.3]: https://github.com/Geuthur/aa-beltradar/compare/v2.5.2...v2.5.3 "v2.5.3"
+[in development]: https://github.com/Geuthur/aa-beltradar/compare/v2.5.3...HEAD "In Development"

@@ -1,6 +1,6 @@
 """Initialize the app"""
 
-__version__ = "2.5.2"
+__version__ = "2.5.3"
 __title__ = "Belt Radar"
 
 __package_name__ = "aa-beltradar"

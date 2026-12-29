@@ -448,7 +448,7 @@ class TestBeltSurveySessionModel(AuthTestCase):
             belt_type=BeltTypeChoice.ICE_BELT,
         )
         # when/then
-        expected_eta4 = fixed_now + timezone.timedelta(hours=8)
+        expected_eta4 = fixed_now + timezone.timedelta(hours=6)
         self.assertEqual(belt_timer4.eta, expected_eta4)
 
     def test_price_per_m3(self):

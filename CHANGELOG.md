@@ -30,6 +30,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Fixed
+
+- Belt timer: ice belts respawn after 6 hours instead of 8
+
 ## [2.5.2] - 2026-12-27
 
 ### Changed
